@@ -1,0 +1,10 @@
+[phases.setup]
+cmds = [
+  "npm install -g n8n-mcp",
+  "npm install -g @google/gemini-cli",
+  "mkdir -p ~/.gemini",
+  "echo '{\"mcpServers\":{\"n8n\":{\"command\":\"n8n-mcp\",\"args\":[\"--n8n-url\",\"$N8N_URL\",\"--n8n-api-key\",\"$N8N_API_KEY\"]}}}' > ~/.gemini/config.json"
+]
+
+[start]
+cmd = "n8n-mcp --n8n-url $N8N_URL --n8n-api-key $N8N_API_KEY"
